@@ -21,6 +21,9 @@ def tipp_auswerten(tipp, loesung):
 
 def nochmal_fragen():
     antwort = input("Nochmals spielen? (j/n): ").lower()
+    while antwort != "j" and antwort != "n":
+        print("Bitte nur j oder n eingeben.")
+        antwort = input("Nochmals spielen? (j/n): ").lower()
     return antwort
 
 
