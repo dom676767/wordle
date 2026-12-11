@@ -10,6 +10,14 @@ def regeln_anzeigen():
     print("-X- = Buchstabe kommt im Wort nicht vor")
     print("")
 
+def regeln_anzeigen():
+    print("")
+    print("===== Regeln =====")
+    print("Errate das Wort mit 5 Buchstaben. Du hast 6 Versuche.")
+    print("[X] = richtiger Buchstabe an der richtigen Stelle")
+    print("(X) = Buchstabe kommt im Wort vor, aber an einer anderen Stelle")
+    print("-X- = Buchstabe kommt im Wort nicht vor")
+    print("")
 
 def menue_waehlen():
     print("1 = Spielen")
