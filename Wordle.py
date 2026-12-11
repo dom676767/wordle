@@ -76,7 +76,7 @@ while wahl != "3":
         regeln_anzeigen()
 if len(ergebnisse) > 0:
     statistik_anzeigen(ergebnisse)
-print("Tschuess!")
+print("Tschuess!") 
 
 
 
