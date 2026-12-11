@@ -15,5 +15,29 @@ wortliste = [
 def wort_waehlen(liste):
     return random.choice(liste)
 
+def tipp_eingeben():
+    tipp = input("Dein Tipp: ").lower()
+    while len(tipp) != 5 or not tipp.isalpha():
+        print("Ungültig Bitte genau 5 Buchstaben eingeben.")
+        tipp = input("Dein Tipp: ").lower()
+    return tipp
 
-print(wort_waehlen(wortliste))
+
+def runde_spielen(loesung):
+    for versuch in range(1, 7):
+        print("Versuch", versuch, "von 6")
+        tipp = tipp_eingeben()
+        print(tipp_auswerten(tipp, loesung))
+        if tipp == loesung:
+            if versuch == 1:
+                print("Gewonnen! Du hast es im 1. Versuch geschafft!")
+            else:
+                print("Gewonnen! Du hast", versuch, "Versuche gebraucht.")
+            return versuch
+    print("Verloren! Das Wort war:", loesung.upper())
+    return 0
+
+
+
+
+
