@@ -17,3 +17,12 @@ def tipp_auswerten(tipp, loesung):
     for i in range(5):
         text = text + ergebnis[i]
     return text
+
+
+def nochmal_fragen():
+    antwort = input("Nochmals spielen? (j/n): ").lower()
+    return antwort
+
+
+def statistik_anzeigen(ergebnisse):
+    print("Ergebnisse:", ergebnisse)
