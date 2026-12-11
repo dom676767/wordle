@@ -1,8 +1,14 @@
 def tipp_auswerten(tipp, loesung):
     ergebnis = ["", "", "", "", ""]
+    rest = []
     for i in range(5):
         if tipp[i] == loesung[i]:
             ergebnis[i] = "[" + tipp[i].upper() + "] "
+        else:
+            rest.append(loesung[i])
+    for i in range(5):
+        if ergebnis[i] == "":
+            ergebnis[i] = "-" + tipp[i].upper() + "- "
     text = ""
     for i in range(5):
         text = text + ergebnis[i]
