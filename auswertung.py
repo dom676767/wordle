@@ -28,4 +28,11 @@ def nochmal_fragen():
 
 
 def statistik_anzeigen(ergebnisse):
-    print("Ergebnisse:", ergebnisse)
+    runden = len(ergebnisse)
+    siege = 0
+    for versuche in ergebnisse:
+        if versuche > 0:
+            siege = siege + 1
+    print("Gespielte Runden:", runden)
+    print("Siege:", siege)
+
