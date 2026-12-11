@@ -1,3 +1,4 @@
+import random
 wortliste = [
     "apfel", "blume", "stuhl", "tisch", "katze",
     "pferd", "wolke", "sonne", "regen", "licht",
@@ -10,3 +11,9 @@ wortliste = [
     "palme", "adler", "engel", "eimer", "gabel",
     "hotel", "jacke", "kamel", "stern", "honig",
 ]
+
+def wort_waehlen(liste):
+    return random.choice(liste)
+
+
+print(wort_waehlen(wortliste))
