@@ -8,7 +8,11 @@ def tipp_auswerten(tipp, loesung):
             rest.append(loesung[i])
     for i in range(5):
         if ergebnis[i] == "":
-            ergebnis[i] = "-" + tipp[i].upper() + "- "
+            if tipp[i] in rest:
+                ergebnis[i] = "(" + tipp[i].upper() + ") "
+                rest.remove(tipp[i])
+            else:
+                ergebnis[i] = "-" + tipp[i].upper() + "- "
     text = ""
     for i in range(5):
         text = text + ergebnis[i]
