@@ -74,6 +74,7 @@ while wahl != "3":  # Bis Beenden
             loesung = wort_waehlen(wortliste)  # Neues Wort
             ergebnis = runde_spielen(loesung)  # Runde spielen
             ergebnisse.append(ergebnis)  # Ergebnis merken
+            nochmal = nochmal_fragen()  # Frage nochmals
     elif wahl == "2":  # Regeln?
         regeln_anzeigen()  # Regeln zeigen
 if len(ergebnisse) > 0:  # Runde gespielt?
