@@ -30,8 +30,17 @@ def nochmal_fragen():
 def statistik_anzeigen(ergebnisse):
     runden = len(ergebnisse)
     siege = 0
+    summe = 0
     for versuche in ergebnisse:
         if versuche > 0:
             siege = siege + 1
+            summe = summe + versuche
     print("Gespielte Runden:", runden)
     print("Siege:", siege)
+    quote = round(siege / runden * 100, 1)
+    print("Siegquote:", quote, "%")
+    if siege > 0:
+        durchschnitt = round(summe / siege, 1)
+        print("Durchschnitt Versuche pro Sieg:", durchschnitt)
+    else:
+        print("Durchschnitt Versuche pro Sieg: keiner, noch kein Sieg")
