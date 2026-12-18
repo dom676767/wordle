@@ -43,4 +43,4 @@ def statistik_anzeigen(ergebnisse):
         durchschnitt = round(summe / siege, 1)
         print("Durchschnitt Versuche pro Sieg:", durchschnitt)
     else:
-        print("Durchschnitt Versuche pro Sieg: keiner, noch kein Sieg")
+        print("Durchschnitt Versuche pro Sieg: keiner, noch kein Sieg") 
