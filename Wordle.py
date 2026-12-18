@@ -1,82 +1,82 @@
-import random
-from auswertung import tipp_auswerten, statistik_anzeigen
+import random  # Zufall laden
+from auswertung import tipp_auswerten, statistik_anzeigen  # Teil B holen
 
-wortliste = [
-    "apfel", "blume", "stuhl", "tisch", "katze",
-    "pferd", "wolke", "sonne", "regen", "licht",
-    "nacht", "kerze", "brief", "insel", "vogel",
-    "stein", "feuer", "wagen", "zebra", "pizza",
-    "tiger", "hafen", "kugel", "leder", "mauer",
-    "nebel", "onkel", "pilot", "radio", "salat",
-    "sport", "tasse", "decke", "birne", "beere",
-    "karte", "kette", "lampe", "maske", "nadel",
-    "palme", "adler", "engel", "eimer", "gabel",
-    "hotel", "jacke", "kamel", "stern", "honig",
-]
-
-
-def wort_waehlen(liste):
-    return random.choice(liste)
+wortliste = [  # Alle Woerter
+    "apfel", "blume", "stuhl", "tisch", "katze",  # Woerter 1-5
+    "pferd", "wolke", "sonne", "regen", "licht",  # Woerter 6-10
+    "nacht", "kerze", "brief", "insel", "vogel",  # Woerter 11-15
+    "stein", "feuer", "wagen", "zebra", "pizza",  # Woerter 16-20
+    "tiger", "hafen", "kugel", "leder", "mauer",  # Woerter 21-25
+    "nebel", "onkel", "pilot", "radio", "salat",  # Woerter 26-30
+    "sport", "tasse", "decke", "birne", "beere",  # Woerter 31-35
+    "karte", "kette", "lampe", "maske", "nadel",  # Woerter 36-40
+    "palme", "adler", "engel", "eimer", "gabel",  # Woerter 41-45
+    "hotel", "jacke", "kamel", "stern", "honig",  # Woerter 46-50
+]  # Liste Ende
 
 
-def tipp_eingeben():
-    tipp = input("Dein Tipp: ").lower()
-    while len(tipp) != 5 or not tipp.isalpha():
-        print("Ungültig! Bitte genau 5 Buchstaben eingeben.")
-        tipp = input("Dein Tipp: ").lower()
-    return tipp
+def wort_waehlen(liste):  # Wort aussuchen
+    return random.choice(liste)  # Zufallswort
 
 
-def runde_spielen(loesung):
-    for versuch in range(1, 7):
-        print("Versuch", versuch, "von 6")
-        tipp = tipp_eingeben()
-        print(tipp_auswerten(tipp, loesung))
-        if tipp == loesung:
-            if versuch == 1:
-                print("Gewonnen! Du hast es im 1. Versuch geschafft!")
-            else:
-                print("Gewonnen! Du hast", versuch, "Versuche gebraucht.")
-            return versuch
-    print("Verloren! Das Wort war:", loesung.upper())
-    return 0
+def tipp_eingeben():  # Tipp abfragen
+    tipp = input("Dein Tipp: ").lower()  # Eingabe klein
+    while len(tipp) != 5 or not tipp.isalpha():  # Ungueltig?
+        print("Ungültig! Bitte genau 5 Buchstaben eingeben.")  # Fehlermeldung
+        tipp = input("Dein Tipp: ").lower()  # Neu fragen
+    return tipp  # Gueltiger Tipp
 
 
-def regeln_anzeigen():
-    print("")
-    print("===== Regeln =====")
-    print("Errate das Wort mit 5 Buchstaben. Du hast 6 Versuche.")
-    print("[X] = richtiger Buchstabe an der richtigen Stelle")
-    print("(X) = Buchstabe kommt im Wort vor, aber an einer anderen Stelle")
-    print("-X- = Buchstabe kommt im Wort nicht vor")
-    print("")
+def runde_spielen(loesung):  # Eine Runde
+    for versuch in range(1, 7):  # Max. 6 Versuche
+        print("Versuch", versuch, "von 6")  # Versuch anzeigen
+        tipp = tipp_eingeben()  # Tipp holen
+        print(tipp_auswerten(tipp, loesung))  # Hinweise zeigen
+        if tipp == loesung:  # Erraten?
+            if versuch == 1:  # Im 1. Versuch?
+                print("Gewonnen! Du hast es im 1. Versuch geschafft!")  # Sofort gewonnen
+            else:  # Spaeter erraten
+                print("Gewonnen! Du hast", versuch, "Versuche gebraucht.")  # Sieg-Meldung
+            return versuch  # Versuche zurueck
+    print("Verloren! Das Wort war:", loesung.upper())  # Loesung zeigen
+    return 0  # 0 = verloren
 
 
-def menue_waehlen():
-    print("1 = Spielen")
-    print("2 = Regeln anzeigen")
-    print("3 = Beenden")
-    wahl = input("Deine Wahl: ")
-    while wahl != "1" and wahl != "2" and wahl != "3":
-        print("Bitte nur 1, 2 oder 3 eingeben.")
-        wahl = input("Deine Wahl: ")
-    return wahl
+def regeln_anzeigen():  # Regeln zeigen
+    print("")  # Leerzeile
+    print("===== Regeln =====")  # Titel
+    print("Errate das Wort mit 5 Buchstaben. Du hast 6 Versuche.")  # Spielziel
+    print("[X] = richtiger Buchstabe an der richtigen Stelle")  # Gruen erklaeren
+    print("(X) = Buchstabe kommt im Wort vor, aber an einer anderen Stelle")  # Gelb erklaeren
+    print("-X- = Buchstabe kommt im Wort nicht vor")  # Grau erklaeren
+    print("")  # Leerzeile
 
 
-print("Willkommen bei Wordle!")
-ergebnisse = []
-wahl = ""
-while wahl != "3":
-    wahl = menue_waehlen()
-    if wahl == "1":
-        loesung = wort_waehlen(wortliste)
-        ergebnis = runde_spielen(loesung)
-        ergebnisse.append(ergebnis)
-    elif wahl == "2":
-        regeln_anzeigen()
-if len(ergebnisse) > 0:
-    statistik_anzeigen(ergebnisse)
-print("Tschuess!") 
+def menue_waehlen():  # Menue anzeigen
+    print("1 = Spielen")  # Option 1
+    print("2 = Regeln anzeigen")  # Option 2
+    print("3 = Beenden")  # Option 3
+    wahl = input("Deine Wahl: ")  # Wahl abfragen
+    while wahl != "1" and wahl != "2" and wahl != "3":  # Ungueltig?
+        print("Bitte nur 1, 2 oder 3 eingeben.")  # Fehlermeldung
+        wahl = input("Deine Wahl: ")  # Neu fragen
+    return wahl  # Wahl zurueck
+
+
+print("Willkommen bei Wordle!")  # Begruessung
+ergebnisse = []  # Leere Liste
+wahl = ""  # Noch keine Wahl
+while wahl != "3":  # Bis Beenden
+    wahl = menue_waehlen()  # Menue zeigen
+    if wahl == "1":  # Spielen?
+        loesung = wort_waehlen(wortliste)  # Neues Wort
+        ergebnis = runde_spielen(loesung)  # Runde spielen
+        ergebnisse.append(ergebnis)  # Ergebnis merken
+    elif wahl == "2":  # Regeln?
+        regeln_anzeigen()  # Regeln zeigen
+if len(ergebnisse) > 0:  # Runde gespielt?
+    statistik_anzeigen(ergebnisse)  # Statistik zeigen
+print("Tschuess!")  # Verabschiedung
 
 
 
