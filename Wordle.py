@@ -1,5 +1,5 @@
 import random  # Zufall laden
-from auswertung import tipp_auswerten, statistik_anzeigen  # Teil B holen
+from auswertung import tipp_auswerten, nochmal_fragen, statistik_anzeigen  # Teil B holen
 
 wortliste = [  # Alle Woerter
     "apfel", "blume", "stuhl", "tisch", "katze",  # Woerter 1-5
@@ -69,14 +69,17 @@ wahl = ""  # Noch keine Wahl
 while wahl != "3":  # Bis Beenden
     wahl = menue_waehlen()  # Menue zeigen
     if wahl == "1":  # Spielen?
-        loesung = wort_waehlen(wortliste)  # Neues Wort
-        ergebnis = runde_spielen(loesung)  # Runde spielen
-        ergebnisse.append(ergebnis)  # Ergebnis merken
+        nochmal = "j"  # Start mit j
+        while nochmal == "j":  # Solange j
+            loesung = wort_waehlen(wortliste)  # Neues Wort
+            ergebnis = runde_spielen(loesung)  # Runde spielen
+            ergebnisse.append(ergebnis)  # Ergebnis merken
     elif wahl == "2":  # Regeln?
         regeln_anzeigen()  # Regeln zeigen
 if len(ergebnisse) > 0:  # Runde gespielt?
     statistik_anzeigen(ergebnisse)  # Statistik zeigen
-print("Tschuess!")  # Verabschiedung 
+print("Tschuess!")  # Verabschiedung
+
 
 
 
