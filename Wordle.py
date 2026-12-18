@@ -76,7 +76,7 @@ while wahl != "3":  # Bis Beenden
         regeln_anzeigen()  # Regeln zeigen
 if len(ergebnisse) > 0:  # Runde gespielt?
     statistik_anzeigen(ergebnisse)  # Statistik zeigen
-print("Tschuess!")  # Verabschiedung
+print("Tschuess!")  # Verabschiedung 
 
 
 
