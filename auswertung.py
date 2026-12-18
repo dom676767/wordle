@@ -34,4 +34,4 @@ def statistik_anzeigen(ergebnisse):
         if versuche > 0:
             siege = siege + 1
     print("Gespielte Runden:", runden)
-    print("Siege:", siege) 
+    print("Siege:", siege)
