@@ -35,4 +35,3 @@ def statistik_anzeigen(ergebnisse):
             siege = siege + 1
     print("Gespielte Runden:", runden)
     print("Siege:", siege)
-
